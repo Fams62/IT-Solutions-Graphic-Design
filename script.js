@@ -77,3 +77,13 @@ $('#form').addEventListener('submit', (event) => {
     $('#status').textContent = 'WhatsApp is opening with your enquiry. Press Send to complete it.';
   }
 });
+
+// Keep the navigation in a predictable state when rotating a phone or resizing a tablet.
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 700) {
+    menu.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-label', 'Open menu');
+    menuBtn.innerHTML = '&#9776;';
+  }
+});
