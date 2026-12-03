@@ -119,3 +119,39 @@ button, .btn, #menu a { -webkit-tap-highlight-color: transparent; }
   .card:hover, .step:hover, .project:hover, .btn:hover { transform: none; }
   .project:hover img { transform: none; }
 }
+
+
+/* Consistent, crisp vector icons on desktop, tablets and phones */
+.icon { display: inline-block; flex: 0 0 auto; }
+.menu-icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+.contact-icon { width: 21px; height: 21px; vertical-align: middle; }
+.contact-item .bubble { flex: 0 0 44px; }
+#menuBtn { line-height: 0; }
+
+
+/* Premium interaction layer: animated service icons, social links and quick chat */
+.card b { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 17px; margin-bottom: 18px; background: linear-gradient(135deg, rgba(31,116,255,.16), rgba(0,218,226,.13)); color: var(--cyan, #19c8df); transition: transform .35s ease, box-shadow .35s ease, background .35s ease; }
+.card b .icon { width: 27px; height: 27px; }
+.card:hover b { transform: translateY(-5px) rotate(-5deg) scale(1.07); box-shadow: 0 12px 28px rgba(0,190,220,.18); background: linear-gradient(135deg, rgba(31,116,255,.28), rgba(0,218,226,.24)); }
+.btn { position: relative; overflow: hidden; isolation: isolate; transition: transform .25s ease, box-shadow .25s ease, filter .25s ease; }
+.btn:hover { transform: translateY(-3px); filter: brightness(1.08); box-shadow: 0 12px 28px rgba(0,150,220,.2); }
+.btn:active { transform: translateY(0) scale(.98); }
+.project { transition: transform .3s ease, box-shadow .3s ease; }
+.project:hover { transform: translateY(-7px); box-shadow: 0 20px 45px rgba(0,0,0,.18); }
+.site-footer { padding: 24px 0; }
+.footer-inner { width: min(100% - 48px, 1180px); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.footer-connect { display: flex; align-items: center; gap: 10px; }
+.footer-connect a { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.18); border-radius: 12px; color: inherit; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+.footer-connect a:hover { transform: translateY(-4px); background: rgba(0,190,220,.16); border-color: var(--cyan, #19c8df); }
+.footer-connect svg { width: 19px; height: 19px; fill: currentColor; }
+.floating-whatsapp { position: fixed; z-index: 50; right: 24px; bottom: 82px; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 17px; border-radius: 999px; color: #fff; background: #16a765; box-shadow: 0 10px 28px rgba(0,0,0,.22); font-weight: 700; text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; }
+.floating-whatsapp:hover { transform: translateY(-4px); box-shadow: 0 15px 32px rgba(0,0,0,.28); }
+.floating-whatsapp svg { width: 23px; height: 23px; fill: currentColor; flex: 0 0 auto; }
+@media (max-width: 700px) {
+  .footer-inner { width: calc(100% - 36px); flex-direction: column; text-align: center; gap: 14px; }
+  .floating-whatsapp { right: 14px; bottom: 70px; min-height: 48px; padding: 0 14px; }
+  .floating-whatsapp span { font-size: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card b, .btn, .project, .footer-connect a, .floating-whatsapp { transition: none !important; }
+}

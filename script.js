@@ -7,14 +7,14 @@ menuBtn.addEventListener('click', () => {
   const isOpen = menu.classList.toggle('open');
   menuBtn.setAttribute('aria-expanded', String(isOpen));
   menuBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
-  menuBtn.innerHTML = isOpen ? '&times;' : '&#9776;';
+  menuBtn.innerHTML = isOpen ? '<svg class="icon menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' : '<svg class="icon menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
 });
 menu.addEventListener('click', (event) => {
   if (event.target.closest('a')) {
     menu.classList.remove('open');
     menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.setAttribute('aria-label', 'Open menu');
-    menuBtn.innerHTML = '&#9776;';
+    menuBtn.innerHTML = '<svg class="icon menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
   }
 });
 
@@ -84,6 +84,6 @@ window.addEventListener('resize', () => {
     menu.classList.remove('open');
     menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.setAttribute('aria-label', 'Open menu');
-    menuBtn.innerHTML = '&#9776;';
+    menuBtn.innerHTML = '<svg class="icon menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
   }
 });
