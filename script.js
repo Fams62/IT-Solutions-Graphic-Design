@@ -144,9 +144,27 @@ document.addEventListener('keydown', (event) => {
 const addChatMessage = (text, type) => {
   const message = document.createElement('div');
   message.className = `chat-bubble ${type}-message`;
-  message.textContent = text;
+  const copy = document.createElement('span');
+  copy.className = 'chat-copy';
+  copy.textContent = text;
+  const time = document.createElement('time');
+  time.className = 'chat-time';
+  time.dateTime = new Date().toISOString();
+  time.textContent = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(new Date());
+  message.append(copy, time);
   chatMessages.append(message);
   chatMessages.scrollTop = chatMessages.scrollHeight;
+  return message;
+};
+
+const addTypingIndicator = () => {
+  const indicator = document.createElement('div');
+  indicator.className = 'chat-bubble bot-message typing-indicator';
+  indicator.setAttribute('aria-label', 'EdgeNova is typing');
+  indicator.innerHTML = '<span></span><span></span><span></span>';
+  chatMessages.append(indicator);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+  return indicator;
 };
 
 // 10 service topics × 10 everyday phrases × 10 question styles = 1,000 FAQ pairs.
@@ -221,11 +239,14 @@ chatForm.addEventListener('submit', (event) => {
   if (!question) return;
   addChatMessage(question, 'user');
   chatInput.value = '';
-  addChatMessage(answerQuestion(question), 'bot');
-});
-document.querySelectorAll('.chat-suggestions button').forEach((button) => {
-  button.addEventListener('click', () => {
-    chatInput.value = button.textContent;
-    chatForm.requestSubmit();
-  });
+  const typing = addTypingIndicator();
+  chatInput.disabled = true;
+  chatForm.querySelector('button[type="submit"]').disabled = true;
+  window.setTimeout(() => {
+    typing.remove();
+    addChatMessage(answerQuestion(question), 'bot');
+    chatInput.disabled = false;
+    chatForm.querySelector('button[type="submit"]').disabled = false;
+    if (!chatPanel.hidden) chatInput.focus();
+  }, 2000);
 });
