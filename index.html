@@ -20,6 +20,15 @@
       <p class="loader-status">Loading<span class="loader-dots" aria-hidden="true">...</span></p>
     </div>
   </div>
+  <script>
+    // Failsafe: never leave the page covered if the main script fails to load.
+    window.setTimeout(() => {
+      const loader = document.getElementById('siteLoader');
+      if (!loader) return;
+      loader.classList.add('is-hidden');
+      loader.setAttribute('aria-hidden', 'true');
+    }, 4500);
+  </script>
   <header>
     <nav class="wrap">
       <a href="#home" class="logo"><img src="images/logo.png" alt="EdgeNova Solutions"></a>
@@ -190,6 +199,7 @@
   <script src="script.js"></script>
 </body>
 </html>
+
 
 
 

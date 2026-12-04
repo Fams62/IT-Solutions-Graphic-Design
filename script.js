@@ -2,26 +2,21 @@ const $ = (selector) => document.querySelector(selector);
 const menu = $('#menu');
 const menuBtn = $('#menuBtn');
 
-// Welcome screen: wait for page assets, with a short minimum and a safety timeout.
+// Dismiss the welcome screen as soon as the page is ready, with a hard fallback.
 const siteLoader = $('#siteLoader');
 if (siteLoader) {
-  const loaderStartedAt = performance.now();
   let loaderDismissed = false;
   const dismissLoader = () => {
     if (loaderDismissed) return;
     loaderDismissed = true;
-    const remaining = Math.max(0, 5000 - (performance.now() - loaderStartedAt));
-    window.setTimeout(() => {
-      siteLoader.classList.add('is-hidden');
-      siteLoader.setAttribute('aria-hidden', 'true');
-      document.body.classList.add('site-ready');
-    }, remaining);
+    siteLoader.classList.add('is-hidden');
+    siteLoader.setAttribute('aria-hidden', 'true');
+    document.body.classList.add('site-ready');
   };
-  if (document.readyState === 'complete') dismissLoader();
-  else window.addEventListener('load', dismissLoader, { once: true });
-  window.setTimeout(dismissLoader, 8000);
+  if (document.readyState === 'complete') window.setTimeout(dismissLoader, 250);
+  else window.addEventListener('load', () => window.setTimeout(dismissLoader, 250), { once: true });
+  window.setTimeout(dismissLoader, 4000);
 }
-
 // Accessible mobile navigation
 menuBtn.addEventListener('click', () => {
   const isOpen = menu.classList.toggle('open');
@@ -343,7 +338,7 @@ $('#greetingList').addEventListener('click', async (event) => {
   } catch {
     $('#copyStatus').textContent = 'Copy was unavailable. Select and copy the text manually.';
   }
-};
+});
 renderGreetings();
 
 const answerQuestion = (question) => {
@@ -402,5 +397,6 @@ chatForm.addEventListener('submit', (event) => {
     if (!chatPanel.hidden) chatInput.focus();
   }, 900);
 });
+
 
 
