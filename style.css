@@ -235,3 +235,56 @@ button, .btn, #menu a { -webkit-tap-highlight-color: transparent; }
 .chat-form { padding-top: 14px; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
 .chat-disclaimer { flex: 0 0 auto; width: 100%; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
 body.chat-is-open { overflow: hidden; }
+
+/* Searchable FAQ and greeting libraries */
+.library-section { scroll-margin-top: 86px; }
+.library-controls { display: grid; grid-template-columns: minmax(0, 2fr) minmax(190px, 1fr); align-items: end; gap: 16px; margin: 30px 0 12px; }
+.library-controls label { display: grid; gap: 8px; color: var(--ink, #17233d); font-size: .9rem; font-weight: 700; }
+.library-controls input, .library-controls select { width: 100%; min-height: 52px; margin: 0; padding: 12px 15px; border: 1px solid #d9e1ef; border-radius: 13px; color: #17233d; background: #fff; font: 500 1rem 'DM Sans', system-ui, sans-serif; box-shadow: 0 5px 18px rgba(12,33,72,.04); }
+.library-controls input:focus, .library-controls select:focus { outline: 3px solid rgba(25,200,223,.28); border-color: #19aabd; }
+.library-meta { min-height: 1.5em; margin: 12px 0 16px; color: #61708a; font-size: .9rem; }
+.faq-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.faq-card, .greeting-card { min-width: 0; padding: 23px; border: 1px solid #e1e8f2; border-radius: 18px; background: #fff; box-shadow: 0 12px 35px rgba(15,35,70,.055); }
+.faq-card h3, .greeting-card h3 { margin: 12px 0 7px; color: #122449; font: 700 1.08rem/1.4 'Space Grotesk', system-ui, sans-serif; }
+.faq-card p, .greeting-card p { margin: 0; color: #55627a; line-height: 1.7; }
+.library-tag { display: inline-flex; align-items: center; min-height: 27px; padding: 4px 10px; border: 1px solid rgba(25,200,223,.22); border-radius: 999px; color: #087c92; background: rgba(25,200,223,.09); font-size: .73rem; font-weight: 800; letter-spacing: .035em; }
+.library-pagination { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 25px; }
+.library-pagination .btn { min-height: 42px; padding: 9px 16px; }
+.library-pagination span { min-width: 105px; color: #53617a; text-align: center; font-size: .9rem; }
+.library-pagination button:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+.library-note { margin: 23px 0 0; padding: 15px 17px; border-left: 3px solid var(--cyan, #19c8df); border-radius: 0 10px 10px 0; color: #596780; background: rgba(25,200,223,.07); font-size: .88rem; line-height: 1.65; }
+.library-empty, .library-error, .library-loading { padding: 20px; border: 1px dashed #cad5e4; border-radius: 14px; color: #596780; text-align: center; }
+.library-error { color: #9c2f34; background: #fff5f4; }
+.greeting-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+.greeting-card { padding: 20px; }
+.greeting-card h3 { margin: 16px 0 5px; font-size: .83rem; letter-spacing: .06em; text-transform: uppercase; }
+.greeting-card .greeting-text { color: #142d58; font-size: 1.02rem; font-weight: 700; }
+.copy-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 17px; padding-top: 13px; border-top: 1px solid #edf0f6; }
+.text-button { padding: 8px 11px; border: 1px solid #d9e3ee; border-radius: 9px; color: #087c92; background: #f8fcfd; font: 700 .8rem 'DM Sans', system-ui, sans-serif; cursor: pointer; }
+.text-button:hover { border-color: #19aabd; background: #eaf9fb; }
+.text-button:focus-visible, .library-pagination button:focus-visible { outline: 3px solid rgba(25,200,223,.5); outline-offset: 3px; }
+#menu { gap: clamp(12px, 1.6vw, 23px); }
+#menu li a { white-space: nowrap; }
+@media (max-width: 900px) {
+  .greeting-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #menu { gap: 10px; }
+  #menu li a { font-size: .86rem; }
+}
+@media (max-width: 700px) {
+  .library-section { scroll-margin-top: 72px; }
+  .library-controls { grid-template-columns: 1fr; gap: 12px; margin-top: 23px; }
+  .faq-list, .greeting-grid { grid-template-columns: 1fr; }
+  .faq-card, .greeting-card { padding: 19px; }
+  .library-pagination { gap: 9px; flex-wrap: wrap; }
+  .library-pagination .btn { padding-inline: 13px; }
+  .library-pagination span { min-width: 90px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-card, .greeting-card { scroll-behavior: auto; }
+}
+
+/* Clear Ghana cedi starting prices on service cards */
+.pricing-note { margin: 0 0 20px; padding: 13px 16px; border-left: 3px solid var(--cyan, #19c8df); border-radius: 0 10px 10px 0; color: #596780; background: rgba(25,200,223,.07); font-size: .88rem; line-height: 1.6; }
+.service-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 8px; margin: 13px 0 10px !important; color: #087c92 !important; font-size: .9rem; font-weight: 700; }
+.service-price strong { color: #102a55; font: 700 1.2rem 'Space Grotesk', system-ui, sans-serif; }
+.service-price span { color: #66758d; font-size: .78rem; font-weight: 600; }
