@@ -305,48 +305,27 @@ const greetingEntries = greetingCategories.flatMap((category) => category.lines.
   greeting: line.replace('{a}', audience),
   response: category.replies[audienceIndex]
 }))));
-const greetingCategory = $('#greetingCategory');
-fillCategories(greetingCategory, greetingEntries.map((entry) => entry.category));
-const greetingPageSize = 12;
-let greetingPage = 1;
-const renderGreetings = () => {
-  const query = $('#greetingSearch').value.trim().toLocaleLowerCase();
-  const category = greetingCategory.value;
-  const matches = greetingEntries.filter((entry) => (category === 'all' || entry.category === category) && `${entry.greeting} ${entry.response} ${entry.category}`.toLocaleLowerCase().includes(query));
-  const pages = Math.max(1, Math.ceil(matches.length / greetingPageSize));
-  greetingPage = Math.min(greetingPage, pages);
-  const visible = matches.slice((greetingPage - 1) * greetingPageSize, greetingPage * greetingPageSize);
-  $('#greetingList').innerHTML = visible.map((entry) => `<article class="greeting-card"><span class="library-tag">${escapeHtml(entry.category)}</span><h3>Greeting</h3><p class="greeting-text">${escapeHtml(entry.greeting)}</p><h3>Suggested response</h3><p>${escapeHtml(entry.response)}</p><div class="copy-actions"><button class="text-button" type="button" data-copy="greeting" data-id="${entry.id}">Copy greeting</button><button class="text-button" type="button" data-copy="response" data-id="${entry.id}">Copy response</button></div></article>`).join('');
-  $('#greetingMeta').textContent = `${matches.length} of ${greetingEntries.length} greetings`;
-  $('#greetingPageLabel').textContent = `Page ${greetingPage} of ${pages}`;
-  $('#greetingPrev').disabled = greetingPage <= 1;
-  $('#greetingNext').disabled = greetingPage >= pages;
-  $('#greetingEmpty').hidden = matches.length > 0;
+// Chatbot greeting knowledge: find an exact greeting and return its paired response.
+const normalizeGreeting = (value) => value.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const lookupGreeting = (message) => {
+  const normalized = normalizeGreeting(message);
+  return greetingEntries.find((entry) => normalizeGreeting(entry.greeting) === normalized);
 };
-$('#greetingSearch').addEventListener('input', () => { greetingPage = 1; renderGreetings(); });
-greetingCategory.addEventListener('change', () => { greetingPage = 1; renderGreetings(); });
-$('#greetingPrev').addEventListener('click', () => { if (greetingPage > 1) { greetingPage--; renderGreetings(); } });
-$('#greetingNext').addEventListener('click', () => { greetingPage++; renderGreetings(); });
-$('#greetingList').addEventListener('click', async (event) => {
-  const button = event.target.closest('[data-copy]');
-  if (!button) return;
-  const entry = greetingEntries.find((item) => item.id === button.dataset.id);
-  if (!entry) return;
-  const content = entry[button.dataset.copy];
-  try {
-    await navigator.clipboard.writeText(content);
-    $('#copyStatus').textContent = `${button.dataset.copy === 'greeting' ? 'Greeting' : 'Response'} copied.`;
-  } catch {
-    $('#copyStatus').textContent = 'Copy was unavailable. Select and copy the text manually.';
-  }
-});
-renderGreetings();
-
+const suggestGreetings = (message) => {
+  const q = message.toLocaleLowerCase();
+  const category = greetingCategories.find((item) => q.includes(item.name.toLocaleLowerCase()));
+  const matches = greetingEntries.filter((entry) => !category || entry.category === category.name).slice(0, 3);
+  const label = category ? category.name.toLowerCase() : 'greeting';
+  return `Here are a few ${label} options: ` + matches.map((entry, index) => `${index + 1}) ${entry.greeting} — Suggested response: ${entry.response}`).join('  ');
+};
 const answerQuestion = (question) => {
   const q = question.toLowerCase();
   const normalizedQuestion = q.replace(/[^\p{L}\p{N}₵]+/gu, ' ').trim();
   const faqMatch = faqQuestions.find((entry) => entry.question.toLowerCase().replace(/[^\p{L}\p{N}₵]+/gu, ' ').trim() === normalizedQuestion);
   if (faqMatch) return faqMatch.answer;
+  const greetingMatch = lookupGreeting(question);
+  if (greetingMatch) return `Suggested response: ${greetingMatch.response}`;
+  if (/\b(greeting|greetings|respond|response|reply|replies)\b/.test(q)) return suggestGreetings(question);
   if (/\b(faq|faqs|frequently asked|100 billion)\b/.test(q)) {
     return 'This site currently has a small starter FAQ collection. Supporting 100 billion FAQs requires a searchable backend and real data source. The FAQ page can load paginated results from an API, and I can answer from that connected FAQ data once it is configured.';
   }  if (/\b(price|prices|cost|costs|how much|cedi|cedis|gh[₵c])\b/.test(q)) {
@@ -400,6 +379,7 @@ chatForm.addEventListener('submit', (event) => {
     if (!chatPanel.hidden) chatInput.focus();
   }, 900);
 });
+
 
 
 
