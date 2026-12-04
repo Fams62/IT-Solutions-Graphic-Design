@@ -8,6 +8,18 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="site-loader" id="siteLoader" role="status" aria-live="polite" aria-label="Loading EdgeNova Solutions">
+    <div class="loader-card">
+      <div class="loader-logo"><img src="images/logo.png" alt=""></div>
+      <span class="loader-spark loader-spark-one" aria-hidden="true">✦</span>
+      <span class="loader-spark loader-spark-two" aria-hidden="true">✧</span>
+      <p class="loader-eyebrow">Welcome to</p>
+      <p class="loader-title">EdgeNova <span>Solutions</span></p>
+      <p class="loader-message">We’re getting things ready for you.</p>
+      <div class="loader-track" aria-hidden="true"><span></span></div>
+      <p class="loader-status">Loading<span class="loader-dots" aria-hidden="true">...</span></p>
+    </div>
+  </div>
   <header>
     <nav class="wrap">
       <a href="#home" class="logo"><img src="images/logo.png" alt="EdgeNova Solutions"></a>
@@ -125,6 +137,18 @@
       </div>
     </div>
   </footer>
+  <div class="site-chatbot">
+    <section class="chat-panel" id="chatPanel" aria-label="EdgeNova AI Assistant" hidden>
+      <div class="chat-header"><div><strong>EdgeNova Assistant</strong><span><i aria-hidden="true"></i> Here to help</span></div><button class="chat-close" id="chatClose" type="button" aria-label="Close chat">×</button></div>
+      <div class="chat-messages" id="chatMessages" aria-live="polite" aria-relevant="additions">
+        <div class="chat-bubble bot-message">Hi! I can help with EdgeNova’s services and estimated prices. What would you like to know?</div>
+      </div>
+      <div class="chat-suggestions" aria-label="Suggested questions"><button type="button">What services do you offer?</button><button type="button">How much do services cost?</button></div>
+      <form class="chat-form" id="chatForm"><label class="sr-only" for="chatInput">Ask a question</label><input id="chatInput" name="question" type="text" placeholder="Type your question…" autocomplete="off" required><button type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5 22 12 3 3.5 3 10l13 2-13 2z"/></svg></button></form>
+      <p class="chat-disclaimer">Quick answers about our services. For a precise quote, contact us.</p>
+    </section>
+    <button class="chat-launcher" id="chatToggle" type="button" aria-expanded="false" aria-controls="chatPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm2 5v2h12V9zm0 4v2h8v-2z"/></svg><span>Ask EdgeNova</span></button>
+  </div>
   <a class="floating-whatsapp" href="https://wa.me/233553083792?text=Hello%20EdgeNova%20Solutions%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener" aria-label="Chat with EdgeNova Solutions on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.2 1.7 6L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.5 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.4ZM12.2 21.7a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 1 1 8.4 4.7Zm5.4-7.3c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.5Z"/></svg><span>Chat with us</span></a>
   <a href="#home" id="top" aria-label="Back to top"><svg class="icon" aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2 160 448c0 17.7 14.3 32 32 32s32-14.3 32-32l0-306.7L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></a>
   <script src="script.js"></script>
