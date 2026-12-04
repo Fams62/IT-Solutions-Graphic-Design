@@ -129,11 +129,17 @@ if (welcomeMessage) {
 
 const toggleChat = (open) => {
   chatPanel.hidden = !open;
+  document.body.classList.toggle('chat-is-open', open);
+  document.querySelector('.site-chatbot').classList.toggle('chat-open', open);
   chatToggle.setAttribute('aria-expanded', String(open));
   if (open) chatInput.focus();
+  else chatToggle.focus();
 };
 chatToggle.addEventListener('click', () => toggleChat(chatPanel.hidden));
 chatClose.addEventListener('click', () => toggleChat(false));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !chatPanel.hidden) toggleChat(false);
+});
 
 const addChatMessage = (text, type) => {
   const message = document.createElement('div');
