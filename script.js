@@ -141,12 +141,25 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && !chatPanel.hidden) toggleChat(false);
 });
 
-const addChatMessage = (text, type) => {
+const addChatMessage = (text, type, links = []) => {
   const message = document.createElement('div');
   message.className = `chat-bubble ${type}-message`;
   const copy = document.createElement('span');
   copy.className = 'chat-copy';
   copy.textContent = text;
+  if (links.length) {
+    const linkList = document.createElement('span');
+    linkList.className = 'chat-link-list';
+    links.forEach(({ label, href }) => {
+      const link = document.createElement('a');
+      link.href = href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = label;
+      linkList.append(link);
+    });
+    copy.append(document.createElement('br'), linkList);
+  }
   const time = document.createElement('time');
   time.className = 'chat-time';
   time.dateTime = new Date().toISOString();
@@ -230,7 +243,7 @@ const answerQuestion = (question) => {
   if (/\b(hello|hi|hey|good morning|good afternoon)\b/.test(q)) {
     return `${getTimeGreeting()}! Welcome to EdgeNova. I can help with websites, IT support, networking, graphic design and prices from GH₵50 to GH₵1,000. What do you need?`;
   }
-  return 'I can answer questions about EdgeNova’s services and general GH₵50–GH₵1,000 price range. Try asking about website development, graphic design, computer repairs, networking or software setup.';
+  return 'Sorry, I don’t have an answer for that in my FAQ yet. Send your question to EdgeNova on WhatsApp and we’ll help you there:';
 };
 
 chatForm.addEventListener('submit', (event) => {
@@ -244,7 +257,11 @@ chatForm.addEventListener('submit', (event) => {
   chatForm.querySelector('button[type="submit"]').disabled = true;
   window.setTimeout(() => {
     typing.remove();
-    addChatMessage(answerQuestion(question), 'bot');
+    const reply = answerQuestion(question);
+    const fallbackLinks = reply.startsWith('Sorry, I don’t have an answer') ? [
+      { label: 'Continue on WhatsApp', href: `https://wa.me/233553083792?text=${encodeURIComponent(`Hi EdgeNova, I have a question: ${question}`)}` }
+    ] : [];
+    addChatMessage(reply, 'bot', fallbackLinks);
     chatInput.disabled = false;
     chatForm.querySelector('button[type="submit"]').disabled = false;
     if (!chatPanel.hidden) chatInput.focus();

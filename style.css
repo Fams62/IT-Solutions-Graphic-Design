@@ -202,6 +202,9 @@ button, .btn, #menu a { -webkit-tap-highlight-color: transparent; }
 .bot-message { align-self: flex-start; border: 1px solid #e5e3dd; border-bottom-left-radius: 5px; color: #26352f; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,.08); }
 .user-message { align-self: flex-end; border-bottom-right-radius: 5px; color: #20352b; background: #d9fdd3; box-shadow: 0 2px 5px rgba(0,0,0,.08); }
 .chat-copy { display: block; }
+.chat-link-list { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; margin-top: 10px; }
+.chat-link-list a { color: #087e70; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.chat-link-list a:hover { color: #075e54; }
 .chat-time { display: block; margin-top: 5px; color: #7b8780; text-align: right; font-size: .7rem; line-height: 1; }
 .typing-indicator { display: flex; align-items: center; gap: 5px; width: 62px; min-height: 42px; }
 .typing-indicator span { width: 7px; height: 7px; border-radius: 50%; background: #86938c; animation: chat-typing 1s ease-in-out infinite; }
