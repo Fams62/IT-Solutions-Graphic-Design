@@ -215,7 +215,8 @@ const faqEntries = [
   { id: 'design-references', category: 'Graphic design', question: 'Can I share examples of a design style I like?', answer: 'Yes. Send reference images or links and describe what you like about them. They help communicate your direction.' },
   { id: 'project-timeline', category: 'Working together', question: 'How long will my project take?', answer: 'Timing depends on the project scope and requirements. Share your target date when you enquire so the team can discuss a realistic schedule.' },
   { id: 'project-updates', category: 'Working together', question: 'Will I see progress while my project is being made?', answer: 'EdgeNova describes its process as collaborative and says progress is shared during the work. Confirm the update plan for your project with the team.' },
-  { id: 'budget', category: 'Pricing', question: 'Should I include my budget when I ask for a quote?', answer: 'Including a budget range is helpful. It lets the team understand your priorities and discuss options that fit the project.' }
+  { id: 'budget', category: 'Pricing', question: 'Should I include my budget when I ask for a quote?', answer: 'Including a budget range is helpful. It lets the team understand your priorities and discuss options that fit the project.' },
+{ id: 'faq-scale', category: 'FAQs and chatbot', question: 'Can the website support 100 billion FAQs?', answer: 'The current website includes a small starter FAQ collection. Searching 100 billion FAQs requires a real searchable backend and data source. The page is ready to request one paginated result set at a time from an FAQ API, and the chatbot can answer questions using that connected FAQ data.' }
 ];
 const faqQuestions = faqEntries.map(({ question, answer }) => ({ question, answer }));
 
@@ -346,7 +347,9 @@ const answerQuestion = (question) => {
   const normalizedQuestion = q.replace(/[^\p{L}\p{N}₵]+/gu, ' ').trim();
   const faqMatch = faqQuestions.find((entry) => entry.question.toLowerCase().replace(/[^\p{L}\p{N}₵]+/gu, ' ').trim() === normalizedQuestion);
   if (faqMatch) return faqMatch.answer;
-  if (/\b(price|prices|cost|costs|how much|cedi|cedis|gh[₵c])\b/.test(q)) {
+  if (/\b(faq|faqs|frequently asked|100 billion)\b/.test(q)) {
+    return 'This site currently has a small starter FAQ collection. Supporting 100 billion FAQs requires a searchable backend and real data source. The FAQ page can load paginated results from an API, and I can answer from that connected FAQ data once it is configured.';
+  }  if (/\b(price|prices|cost|costs|how much|cedi|cedis|gh[₵c])\b/.test(q)) {
     return 'Our indicative starting prices are: starter website GH₵1,500; device diagnosis GH₵50; basic Wi-Fi/router setup GH₵150; software setup GH₵200 per computer; logo GH₵350; flyer or poster GH₵120; stationery design GH₵100 per item; and social media graphic GH₵80. Scope and extra costs can change the final quote.';
   }
   if (/\b(website|web design|web development|site)\b/.test(q)) {
@@ -397,6 +400,7 @@ chatForm.addEventListener('submit', (event) => {
     if (!chatPanel.hidden) chatInput.focus();
   }, 900);
 });
+
 
 
 
